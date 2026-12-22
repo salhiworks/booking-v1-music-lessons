@@ -14,7 +14,7 @@ export function Footer() {
       <div className="wrap coda-bar pt-16 lg:pb-6 lg:pt-24">
         <div className="coda-in">
           <p className="coda-name">{name || SITE.fallbackName}</p>
-          <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-8 text-[17px] sm:grid-cols-2 lg:mt-20 lg:grid-cols-[1fr_1fr_1.25fr]">
+          <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-8 text-[17px] sm:grid-cols-2 lg:mt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.25fr)]">
             {address && (
               <div>
                 <a href={mapsHref(address)} target="_blank" rel="noreferrer" className="inline-block min-h-[44px] break-words underline-offset-4 hover:underline">
