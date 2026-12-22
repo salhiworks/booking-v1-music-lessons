@@ -40,7 +40,7 @@ export function Location() {
                         <th scope="row">
                           <span>
                             {d.name}
-                            {d.isToday && ', today'}
+                            {d.isToday && <span className="max-[359px]:sr-only">, today</span>}
                           </span>
                         </th>
                         <td className="tnum">
