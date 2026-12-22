@@ -4,6 +4,7 @@ import { useWeek } from '@/hooks/useWeek'
 import { mapsHref, telHref } from '@/lib/links'
 import { SITE } from '@/config'
 import { Address } from './Address'
+import { Email } from './Email'
 
 /** The back of the sleeve: the name large on salmon, the practical details below, and a final barline. */
 export function Footer() {
@@ -31,14 +32,14 @@ export function Footer() {
                   </a>
                 )}
                 {email && (
-                  <a href={`mailto:${email}`} className="flex min-h-[44px] items-center break-all underline-offset-4 hover:underline">
-                    {email}
+                  <a href={`mailto:${email}`} className="flex min-h-[44px] items-center underline-offset-4 hover:underline">
+                    <Email value={email} />
                   </a>
                 )}
               </div>
             )}
             {groups.length > 0 && (
-              <ul className="space-y-1.5">
+              <ul className="space-y-1.5 sm:max-lg:col-start-2 sm:max-lg:row-span-2 sm:max-lg:row-start-1">
                 {groups.map((g) => (
                   <li key={g.label} className="flex flex-wrap justify-between gap-x-4">
                     <span>{g.label}</span>

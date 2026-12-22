@@ -6,6 +6,7 @@ import { images } from '@/data/images'
 import { Address } from './Address'
 import { BrandMark } from './BrandMark'
 import { Duotone } from './Duotone'
+import { Email } from './Email'
 
 /** Hours, closures and contact details, printed as a small folded concert program. All of it comes from the dashboard. */
 export function Location() {
@@ -84,8 +85,8 @@ export function Location() {
                     </a>
                   )}
                   {email && (
-                    <a href={`mailto:${email}`} className="inline-flex min-h-[44px] items-center break-all text-[17px] underline-offset-4 hover:underline">
-                      {email}
+                    <a href={`mailto:${email}`} className="inline-flex min-h-[44px] max-w-full items-center text-[17px] underline-offset-4 hover:underline">
+                      <Email value={email} />
                     </a>
                   )}
                   <BrandMark className="mt-auto hidden h-10 w-10 sm:block" />

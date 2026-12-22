@@ -10,9 +10,10 @@ import { HangingNote, MarginNote, NoteGlyph } from './Note'
 /** Where each note sits, in half spaces from the top line: a small tune that repeats after eight lessons. */
 const TUNE = [4, 2, 3, 1, 2, 3, 0, 2]
 
-/** Lessons on one line of music at three widths, so no line is left with a single note when it can be helped. */
-function perLine(n: number) {
-  const wide = n <= 6 ? n : n <= 8 ? 4 : n <= 10 ? 5 : 6
+/** Lessons on one line of music, so no line is left with a single note when it can be helped. Long words get wider columns. */
+function perLine(n: number, names: string[] = []) {
+  const longWord = names.some((name) => name.split(/\s+/).some((word) => word.length > 12))
+  const wide = n <= 4 || (n <= 6 && !longWord) ? n : n <= 6 || n === 9 ? 3 : 4
   const medium = n <= 3 ? n : n === 4 ? 2 : 3
   return { '--per-line': wide, '--per-line-md': medium } as CSSProperties
 }
@@ -34,9 +35,9 @@ export function Services() {
           <h2 id="services-title" className="title">
             Lessons and prices
           </h2>
-          {lengths.length > 0 && (
+          {lengths.length > 1 && (
             <div className="lg:shrink-0 lg:pb-1.5">
-              <p className="text-[17px] text-ink">The longer the note, the longer the lesson.</p>
+              <p className="text-balance text-[17px] text-ink">The longer the note, the longer the lesson.</p>
               <ul className="mt-1 flex flex-wrap gap-x-6 gap-y-1" aria-hidden="true">
                 {lengths.map((m) => (
                   <li key={m} className="tnum flex items-center gap-1 text-[15px] text-ink-muted">
@@ -74,7 +75,7 @@ export function Services() {
             )}
           </div>
         ) : (
-          <ul className="staff-list mt-10 md:mt-14" style={perLine(services.length)}>
+          <ul className="staff-list mt-10 md:mt-14" style={perLine(services.length, services.map((s) => s.name))}>
             {services.map((s, i) => {
               const step = TUNE[i % TUNE.length]
               const start = i === 0 && services.length > 1 && /\btrial\b/i.test(s.name)
@@ -94,6 +95,7 @@ export function Services() {
                       /
                     </span>
                     <span className="sr-only">, </span>
+                    <wbr />
                     <span className="whitespace-nowrap">{formatFee(s.price) ?? 'Price on request'}</span>
                   </p>
                   <p className="mt-2 max-w-[38ch] break-words text-[16px] leading-[1.5] text-ink-muted">{s.description}</p>

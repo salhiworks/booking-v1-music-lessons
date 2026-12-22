@@ -96,14 +96,14 @@ html.dash {
   .skeleton { @apply animate-pulse bg-band; }
 
   /* The front of the sleeve. */
-  .sleeve { @apply overflow-x-clip; }
-  .sleeve-grid { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); }
-  .sleeve-block { grid-area: 1 / 1 / 4 / 2; margin-left: -50vw; width: calc(50vw + 77cqw); margin-bottom: 38cqw; background: rgb(var(--salmon)); }
-  .sleeve-title { grid-area: 1 / 1; padding-top: 2.25rem; font-size: 12.1cqw; line-height: 0.96; letter-spacing: -0.035em; margin-left: -0.05em; white-space: nowrap; }
-  .sleeve-lead { grid-area: 2 / 1; max-width: 74cqw; padding: 1.25rem 0 1.75rem; }
+  .sleeve { @apply overflow-x-clip; --col: calc((100vw - 2rem) / 100); } /* --col: one hundredth of the content width */
+  .sleeve-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .sleeve-block { grid-area: 1 / 1 / 4 / 2; margin-left: -50vw; width: calc(50vw + var(--col) * 77); margin-bottom: calc(var(--col) * 38); background: rgb(var(--salmon)); }
+  .sleeve-title { grid-area: 1 / 1; padding-top: 2.25rem; font-size: calc(var(--col) * 12.1); line-height: 0.96; letter-spacing: -0.035em; margin-left: -0.05em; white-space: nowrap; }
+  .sleeve-lead { grid-area: 2 / 1; max-width: calc(var(--col) * 74); padding: 1.25rem 0 1.75rem; }
   .sleeve-photo { grid-area: 3 / 1; margin-left: 4.5rem; margin-right: -1rem; }
   .sleeve-credits { grid-area: 4 / 1; margin-top: 1.5rem; }
-  .sleeve-credits li { @apply border-t border-ink py-2.5 text-[16px] leading-[1.45]; }
+  .sleeve-credits li { @apply border-t border-ink py-2.5 text-[16px] leading-[1.45]; text-wrap: balance; }
   .sleeve-credits li:last-child { @apply border-b; }
   .sleeve-credits a { @apply inline-flex min-h-[28px] items-center; }
 
@@ -149,21 +149,21 @@ html.dash {
   .staff-item:is(:hover, :focus-within) .note-ink { fill: rgb(var(--primary)); }
 
   /* Your first lesson: four bars. Phones stack them, with the barlines lying down. */
-  .bar { @apply relative border-t-2 border-ink pb-9 pl-9 pt-6; }
+  .bar { @apply relative border-t-2 border-ink pb-9 pl-9 pt-6; text-wrap: pretty; }
   .bar:last-child { @apply pb-14; }
   .bar-no { @apply absolute left-0 top-6 text-[17px] font-bold leading-[1.55]; }
   .bar:last-child::after { content: ''; @apply absolute inset-x-0 bottom-0 h-[16px]; background: linear-gradient(to top, rgb(var(--ink)) 0 9px, transparent 9px 14px, rgb(var(--ink)) 14px 16px); }
 
   /* The printed program. */
   .program { @apply grid grid-cols-1 border-2 border-ink bg-paper sm:grid-cols-2; }
-  .program-page { @apply flex flex-col px-5 py-8 sm:px-6 lg:px-9 lg:py-10; }
+  .program-page { @apply flex min-w-0 flex-col px-5 py-8 sm:px-6 lg:px-5 lg:py-10 xl:px-9; }
   .program-page + .program-page { @apply border-t border-ink sm:border-l sm:border-t-0; }
   .program-title { @apply text-center text-[26px]; }
-  .program-table { @apply mt-6 w-full border-collapse text-[17px]; }
-  .program-table th { @apply w-full text-left font-normal; }
-  .program-table :is(th, td) { @apply p-0; background: radial-gradient(circle at 1px 1px, rgb(var(--ink)) 0.85px, transparent 1.15px) left 1.38rem / 6px 2px repeat-x; }
+  .program-table { @apply mt-6 w-full border-collapse text-[17px] lg:text-[16px] xl:text-[17px]; }
+  .program-table tbody tr { background: radial-gradient(circle at 1px 1px, rgb(var(--ink)) 0.85px, transparent 1.15px) left 1.38rem / 6px 2px repeat-x; } /* dot leaders */
+  .program-table th { @apply w-full p-0 text-left font-normal; }
   .program-table th > span { @apply inline-block bg-paper py-1.5 pr-2; }
-  .program-table td { @apply whitespace-nowrap text-right; }
+  .program-table td { @apply whitespace-nowrap p-0 text-right; }
   .program-table td > span { @apply inline-block bg-paper py-1.5 pl-2; }
   .program-table .is-today { @apply font-bold text-link; }
   .program-table .is-today th { @apply font-bold; }
@@ -192,7 +192,7 @@ html.dash {
   .bk-step-no { @apply flex h-6 shrink-0 items-center justify-center text-[17px] font-bold text-ink-muted; }
   .bk-step.is-current .bk-step-no { @apply text-ink; }
   .bk-step-no.is-done { @apply text-link; }
-  .bk-step-title { @apply text-[26px] sm:text-[30px]; text-wrap: balance; }
+  .bk-step-title { font-size: clamp(20px, 6.2vw, 24px); text-wrap: balance; }
   .bk-choices { @apply mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2; }
   .bk-choice { @apply grid min-h-[84px] grid-cols-[2rem_minmax(0,1fr)_auto] items-start gap-3 border border-control bg-paper p-4 text-left transition-colors duration-150 hover:border-focus; }
   .bk-radio { @apply mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-control bg-paper; }
@@ -213,18 +213,28 @@ html.dash {
   .bk-summary-foot { @apply border-t border-line px-4 py-3 text-[15px] text-ink-muted; }
 }
 
+@media (max-width: 359px) {
+  .program-page { padding-left: 1rem; padding-right: 1rem; }
+  .program-table { font-size: 16px; }
+  .program-table th > span { padding-right: 0.25rem; }
+  .program-table td > span { padding-left: 0.25rem; }
+}
 @media (min-width: 640px) {
-  .sleeve-lead { max-width: 64cqw; }
+  .bk-step-title { font-size: 30px; }
+  .sleeve { --col: calc((100vw - 3rem) / 100); }
+  .sleeve-lead { max-width: calc(var(--col) * 64); }
+  .sleeve-credits { @apply flex flex-wrap justify-between gap-x-8 border-y border-ink; }
+  .sleeve-credits li, .sleeve-credits li:last-child { @apply border-0; }
   .duo-room { aspect-ratio: 16 / 9; }
-  .duo-room img { object-position: 50% 38%; }
+  .duo-room img { object-position: 50% 20%; }
   .sleeve-photo { margin-right: 0; margin-left: 34%; }
-  .sleeve-block { width: calc(50vw + 68cqw); margin-bottom: 30cqw; }
+  .sleeve-block { width: calc(50vw + var(--col) * 68); margin-bottom: calc(var(--col) * 30); }
 }
 
 /* From tablets up the staff lies level and runs in from the left edge of the page. */
 @media (min-width: 768px) {
   .staff-list { --gap: 28px; --above: var(--gap); display: grid; grid-template-columns: repeat(var(--per-line-md), minmax(0, 1fr)); }
-  .staff-item { display: grid; grid-row: span 5; grid-template-rows: subgrid; align-content: start; padding: 0 1.75rem 4rem 0; }
+  .staff-item { display: grid; grid-row: span 5; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; align-content: start; padding: 0 1.75rem 4rem 0; }
   .staff-item::before {
     top: var(--above);
     bottom: auto;
@@ -257,12 +267,15 @@ html.dash {
 }
 
 @media (min-width: 1024px) {
+  .sleeve { --col: calc((min(100vw, 84rem) - 4rem) / 100); }
   .sleeve-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 2rem; }
-  .sleeve-block { grid-area: 1 / 1 / 3 / 13; width: calc(50vw + 54.5cqw); margin-bottom: 11rem; }
-  .sleeve-title { grid-area: 1 / 1 / 2 / 13; padding-top: 2.75rem; font-size: 9.2cqw; }
+  .sleeve-block { grid-area: 1 / 1 / 3 / 13; width: calc(50vw + var(--col) * 54.5); margin-bottom: 7rem; }
+  .sleeve-title { grid-area: 1 / 1 / 2 / 13; padding-top: 2.75rem; font-size: calc(var(--col) * 9.2); }
   .sleeve-lead { grid-area: 2 / 1 / 3 / 5; max-width: none; padding: 2.25rem 0 0; }
   .sleeve-photo { grid-area: 2 / 5 / 3 / 10; margin: 2.5rem 0 0; }
-  .sleeve-credits { grid-area: 2 / 10 / 3 / 13; align-self: end; }
+  .sleeve-credits { @apply block border-0; grid-area: 2 / 10 / 3 / 13; align-self: end; }
+  .sleeve-credits li { @apply border-t border-ink; }
+  .sleeve-credits li:last-child { @apply border-b border-t border-ink; }
   .bars { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .bar { padding-bottom: 4rem; }
   .coda-in { padding-right: 8rem; }
@@ -272,6 +285,7 @@ html.dash {
   .duo-room { aspect-ratio: auto; min-height: 100%; }
 }
 @media (min-width: 1180px) {
+  .sleeve-block { margin-bottom: 11rem; }
   .staff-list { --gap: 32px; grid-template-columns: repeat(var(--per-line), minmax(0, 1fr)); }
 }
 
