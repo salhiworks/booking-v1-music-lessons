@@ -37,7 +37,7 @@ export function SiteHeader() {
           </span>
         </a>
 
-        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Main" className="hidden shrink-0 items-center gap-1 whitespace-nowrap lg:flex">
           {LINKS.map((l) => (
             <a key={l.href} href={l.href} className="inline-flex min-h-[44px] items-center px-3.5 text-[16px] text-ink underline-offset-[6px] hover:underline">
               {l.label}

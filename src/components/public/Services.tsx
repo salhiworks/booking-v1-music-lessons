@@ -32,11 +32,11 @@ export function Services() {
     <section id="services" aria-labelledby="services-title" className="scroll-mt-[72px] overflow-x-clip">
       <div className="wrap pb-20 pt-20 md:pb-16 md:pt-28 lg:pb-20 lg:pt-32">
         <div className="flex flex-col gap-x-12 gap-y-5 lg:flex-row lg:items-end lg:justify-between">
-          <h2 id="services-title" className="title">
+          <h2 id="services-title" className="title lg:max-w-[8.4em] lg:shrink-0">
             Lessons and prices
           </h2>
           {lengths.length > 1 && (
-            <div className="lg:shrink-0 lg:pb-1.5">
+            <div className="min-w-0 lg:pb-1.5">
               <p className="text-balance text-[17px] text-ink">The longer the note, the longer the lesson.</p>
               <ul className="mt-1 flex flex-wrap gap-x-6 gap-y-1" aria-hidden="true">
                 {lengths.map((m) => (

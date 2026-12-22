@@ -13,6 +13,7 @@ export function Hero() {
   const { hours, blocked, timeZone } = useBusiness()
   const { address, phone } = useBusinessIdentity()
   const status = todayStatus(hours, blocked, timeZone)
+  const label = status?.match(/^\D*/)?.[0] ?? '' // the words before the first time, so a narrow column breaks there
   return (
     <section id="top" aria-labelledby="hero-title" className="sleeve scroll-mt-24">
       <div className="wrap">
@@ -50,7 +51,14 @@ export function Hero() {
           </div>
           <Duotone image={images.hero} eager className="sleeve-photo" />
           <ul className="sleeve-credits">
-            {status && <li className="tnum font-semibold">{status}</li>}
+            {status && (
+              <li className="tnum font-semibold">
+                <span>
+                  {label}
+                  <span className="whitespace-nowrap">{status.slice(label.length)}</span>
+                </span>
+              </li>
+            )}
             {address && (
               <li>
                 <a href={mapsHref(address)} target="_blank" rel="noreferrer" className="break-words underline-offset-4 hover:underline">
