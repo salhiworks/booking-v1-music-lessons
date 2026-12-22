@@ -235,7 +235,7 @@ export function Booking() {
   return (
     <section id="book" aria-labelledby="book-title" className="bk-section scroll-mt-24">
       <div className="wrap bk-pad">
-        <div className="max-w-2xl">
+        <div className="max-w-4xl">
           <h2 id="book-title" tabIndex={-1} className="bk-title outline-none">
             Book a lesson
           </h2>
@@ -283,7 +283,7 @@ export function Booking() {
                         >
                           {complete ? <Check size={14} strokeWidth={3} /> : n}
                         </span>
-                        <span className={`text-[14px] ${current ? 'font-semibold text-ink' : 'text-ink-muted'}`}>
+                        <span className={`text-[15px] sm:text-[17px] ${current ? 'font-bold text-ink' : 'text-ink-muted'}`}>
                           {label}
                           {current && <span className="sr-only"> (current step)</span>}
                           {complete && <span className="sr-only"> (done, go back to change)</span>}
@@ -562,7 +562,7 @@ export function Booking() {
                   <Summary service={service} day={day} slot={slot} price={price} />
                 )}
                 {businessPhone && (
-                  <p className="mt-4 px-1 text-[15px] text-ink-muted">
+                  <p className="bk-call">
                     Prefer to arrange it by phone?{' '}
                     <a href={telHref(businessPhone)} className="tnum link inline-flex min-h-[44px] items-center">
                       Call {businessPhone}

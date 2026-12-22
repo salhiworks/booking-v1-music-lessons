@@ -46,6 +46,7 @@ html.dash {
     @apply bg-page font-sans text-ink antialiased;
     font-size: 17px;
     line-height: 1.6;
+    letter-spacing: -0.01em;
   }
   h1, h2, h3, h4 {
     @apply font-display font-extrabold text-ink;
@@ -53,6 +54,7 @@ html.dash {
     letter-spacing: -0.02em;
   }
   html.dash :is(h1, h2, h3, h4) { @apply font-bold; letter-spacing: -0.01em; }
+  html.dash .tnum.font-display { @apply font-sans font-bold; } /* figures are always set in Karla */
   /* One clear focus style everywhere, never removed without a replacement. */
   :focus-visible {
     outline: 3px solid rgb(var(--focus));
@@ -73,7 +75,7 @@ html.dash {
 
 @layer components {
   .wrap { @apply mx-auto w-full max-w-site px-4 sm:px-6 lg:px-8; }
-  .title { font-size: clamp(2.125rem, 1.35rem + 3.3vw, 4.25rem); line-height: 1; letter-spacing: -0.035em; text-wrap: balance; }
+  .title { font-size: clamp(2.125rem, 1.35rem + 3.3vw, 4.25rem); line-height: 1; letter-spacing: -0.035em; text-wrap: balance; margin-left: -0.045em; }
   .caps { @apply text-[13px] font-semibold; }
 
   .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 px-5 font-sans text-[16px] font-bold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60; }
@@ -96,9 +98,9 @@ html.dash {
   /* The front of the sleeve. */
   .sleeve { @apply overflow-x-clip; }
   .sleeve-grid { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); }
-  .sleeve-block { grid-area: 1 / 1 / 4 / 2; margin-left: -50vw; width: calc(50vw + 66cqw); margin-bottom: 38cqw; background: rgb(var(--salmon)); }
-  .sleeve-title { grid-area: 1 / 1; padding-top: 2.25rem; font-size: 11.9cqw; line-height: 0.96; letter-spacing: -0.035em; }
-  .sleeve-lead { grid-area: 2 / 1; padding: 1.25rem 0 1.75rem; }
+  .sleeve-block { grid-area: 1 / 1 / 4 / 2; margin-left: -50vw; width: calc(50vw + 77cqw); margin-bottom: 38cqw; background: rgb(var(--salmon)); }
+  .sleeve-title { grid-area: 1 / 1; padding-top: 2.25rem; font-size: 12.1cqw; line-height: 0.96; letter-spacing: -0.035em; margin-left: -0.05em; white-space: nowrap; }
+  .sleeve-lead { grid-area: 2 / 1; max-width: 74cqw; padding: 1.25rem 0 1.75rem; }
   .sleeve-photo { grid-area: 3 / 1; margin-left: 4.5rem; margin-right: -1rem; }
   .sleeve-credits { grid-area: 4 / 1; margin-top: 1.5rem; }
   .sleeve-credits li { @apply border-t border-ink py-2.5 text-[16px] leading-[1.45]; }
@@ -115,8 +117,8 @@ html.dash {
   .note-hole { fill: rgb(var(--salmon)); }
 
   /* The staff. Phones: five upright lines down the left margin, one space (--gap) apart. */
-  .staff-list { --gap: 12px; position: relative; isolation: isolate; }
-  .staff-item { position: relative; padding: 0.5rem 0 3rem calc(var(--gap) * 4 + 2rem); }
+  .staff-list { --gap: 13px; position: relative; isolation: isolate; }
+  .staff-item { position: relative; padding: 0.5rem 0 3rem calc(var(--gap) * 4 + 1.75rem); }
   .staff-item::before {
     content: '';
     position: absolute;
@@ -139,15 +141,16 @@ html.dash {
     background: linear-gradient(to top, rgb(var(--ink)) 0 8px, transparent 8px 12px, rgb(var(--ink)) 12px 14px);
   }
   .staff-note { position: absolute; left: 0; top: calc(0.5rem + 13px - var(--gap) * 1.5); width: calc(var(--gap) * 5.7); height: calc(var(--gap) * 3.2); overflow: visible; }
-  .staff-start { @apply text-[15px] font-bold leading-[1.4] text-link; }
+  .staff-start { @apply text-[15px] font-bold leading-[1.4] text-ink; }
   .is-start .staff-note { top: calc(0.5rem + 34px - var(--gap) * 1.5); }
-  .staff-name { @apply text-[22px] font-bold leading-[1.18]; overflow-wrap: break-word; hyphens: auto; }
+  .staff-name { @apply text-[21px] md:text-[22px] font-bold leading-[1.18]; overflow-wrap: break-word; hyphens: auto; }
   .staff-book { @apply mt-4; }
   .staff-item .note-ink { transition: fill 150ms; }
   .staff-item:is(:hover, :focus-within) .note-ink { fill: rgb(var(--primary)); }
 
   /* Your first lesson: four bars. Phones stack them, with the barlines lying down. */
   .bar { @apply relative border-t-2 border-ink pb-9 pl-9 pt-6; }
+  .bar:last-child { @apply pb-14; }
   .bar-no { @apply absolute left-0 top-6 text-[17px] font-bold leading-[1.55]; }
   .bar:last-child::after { content: ''; @apply absolute inset-x-0 bottom-0 h-[16px]; background: linear-gradient(to top, rgb(var(--ink)) 0 9px, transparent 9px 14px, rgb(var(--ink)) 14px 16px); }
 
@@ -157,29 +160,39 @@ html.dash {
   .program-page + .program-page { @apply border-t border-ink sm:border-l sm:border-t-0; }
   .program-title { @apply text-center text-[26px]; }
   .program-table { @apply mt-6 w-full border-collapse text-[17px]; }
-  .program-table th { @apply w-full p-0 text-left font-normal; background: radial-gradient(circle, rgb(var(--ink)) 0.9px, transparent 1px) left 1.36rem / 7px 3px repeat-x; }
+  .program-table th { @apply w-full text-left font-normal; }
+  .program-table :is(th, td) { @apply p-0; background: radial-gradient(circle at 1px 1px, rgb(var(--ink)) 0.85px, transparent 1.15px) left 1.38rem / 6px 2px repeat-x; }
   .program-table th > span { @apply inline-block bg-paper py-1.5 pr-2; }
-  .program-table td { @apply whitespace-nowrap py-1.5 pl-2 text-right; }
+  .program-table td { @apply whitespace-nowrap text-right; }
+  .program-table td > span { @apply inline-block bg-paper py-1.5 pl-2; }
   .program-table .is-today { @apply font-bold text-link; }
   .program-table .is-today th { @apply font-bold; }
 
   /* The back of the sleeve. */
   .coda { background: rgb(var(--salmon)); }
-  .coda-name { @apply font-display font-extrabold text-ink; font-size: clamp(2.25rem, 1rem + 5.4vw, 5.5rem); line-height: 0.98; letter-spacing: -0.035em; overflow-wrap: break-word; text-wrap: balance; }
+  .coda-name { @apply font-display font-extrabold text-ink; font-size: clamp(2.25rem, 1rem + 5.4vw, 5.5rem); line-height: 0.98; letter-spacing: -0.035em; overflow-wrap: break-word; text-wrap: balance; margin-left: -0.045em; }
+  /* The page ends like a piece does: with a final barline, thin then thick. */
+  .coda-bar { padding-bottom: 3rem; }
+  .coda { position: relative; }
+  .coda::after { content: ''; @apply absolute inset-x-0 bottom-0 h-[24px]; background: linear-gradient(to top, rgb(var(--ink)) 0 15px, transparent 15px 21px, rgb(var(--ink)) 21px 24px); }
 
   /* The booking flow. Restyle it here (and in Booking.tsx where the layout itself should change). */
-  .bk-section { @apply border-t border-ink; }
+  .bk-section { @apply bg-primary; }
+  .bk-section .bk-title, .bk-section .bk-intro, .bk-section .bk-call, .bk-section .bk-call .link { color: rgb(var(--on-primary)); }
+  .bk-call { @apply mt-5 text-[16px]; }
+  .bk-call .link { text-decoration-color: rgb(var(--on-primary)); }
+  .bk-call .link:focus-visible { outline-color: rgb(var(--on-primary)); }
   .bk-pad { @apply py-20 lg:py-28; }
   .bk-title { @apply title; }
-  .bk-intro { @apply mt-4 text-[19px] text-ink; }
-  .bk-card { @apply border-2 border-ink bg-paper p-5 sm:p-8; }
+  .bk-intro { @apply mt-4 text-[19px]; }
+  .bk-card { @apply bg-paper p-5 sm:p-8; }
   .bk-steps { @apply -mx-5 -mt-5 mb-7 grid grid-cols-3 divide-x divide-ink border-b border-ink sm:-mx-8 sm:-mt-8 sm:mb-9; }
   .bk-step.is-current { background: rgb(var(--band)); }
   .bk-step-in { @apply flex min-h-[60px] flex-col items-start justify-center gap-0.5 px-3 py-2 sm:flex-row sm:items-center sm:justify-start sm:gap-3 sm:px-6; }
   .bk-step-no { @apply flex h-6 shrink-0 items-center justify-center text-[17px] font-bold text-ink-muted; }
   .bk-step.is-current .bk-step-no { @apply text-ink; }
   .bk-step-no.is-done { @apply text-link; }
-  .bk-step-title { @apply text-[26px] sm:text-[30px]; }
+  .bk-step-title { @apply text-[26px] sm:text-[30px]; text-wrap: balance; }
   .bk-choices { @apply mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2; }
   .bk-choice { @apply grid min-h-[84px] grid-cols-[2rem_minmax(0,1fr)_auto] items-start gap-3 border border-control bg-paper p-4 text-left transition-colors duration-150 hover:border-focus; }
   .bk-radio { @apply mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-control bg-paper; }
@@ -194,19 +207,23 @@ html.dash {
   }
   .bk-ok { @apply flex h-12 w-12 items-center justify-center bg-ok-soft text-ok-ink; }
   .bk-receipt { @apply mt-6 grid grid-cols-1 gap-x-8 gap-y-4 border border-line bg-page p-5 sm:grid-cols-2; }
-  .bk-summary { @apply border-2 border-ink bg-paper; }
-  .bk-summary-head { @apply border-b-2 border-ink px-4 py-3 font-display text-[19px] font-bold text-ink; background: rgb(var(--salmon)); }
+  .bk-summary { @apply bg-paper; }
+  .bk-card .bk-summary { @apply border border-ink; }
+  .bk-summary-head { @apply border-b border-ink px-4 py-3 font-display text-[19px] font-bold text-ink; background: rgb(var(--salmon)); }
   .bk-summary-foot { @apply border-t border-line px-4 py-3 text-[15px] text-ink-muted; }
 }
 
 @media (min-width: 640px) {
+  .sleeve-lead { max-width: 64cqw; }
+  .duo-room { aspect-ratio: 16 / 9; }
+  .duo-room img { object-position: 50% 38%; }
   .sleeve-photo { margin-right: 0; margin-left: 34%; }
-  .sleeve-block { margin-bottom: 30cqw; }
+  .sleeve-block { width: calc(50vw + 68cqw); margin-bottom: 30cqw; }
 }
 
 /* From tablets up the staff lies level and runs in from the left edge of the page. */
 @media (min-width: 768px) {
-  .staff-list { --gap: 24px; --above: var(--gap); display: grid; grid-template-columns: repeat(var(--per-line-md), minmax(0, 1fr)); }
+  .staff-list { --gap: 28px; --above: var(--gap); display: grid; grid-template-columns: repeat(var(--per-line-md), minmax(0, 1fr)); }
   .staff-item { display: grid; grid-row: span 5; grid-template-rows: subgrid; align-content: start; padding: 0 1.75rem 4rem 0; }
   .staff-item::before {
     top: var(--above);
@@ -217,7 +234,7 @@ html.dash {
     height: calc(var(--gap) * 4 + 1px);
     background: repeating-linear-gradient(to bottom, rgb(var(--ink)) 0 1px, transparent 1px var(--gap));
   }
-  .staff-item:last-child { padding-bottom: 0; }
+  .staff-item:last-child { padding-bottom: 4rem; }
   .staff-item:last-child::after {
     top: var(--above);
     bottom: auto;
@@ -234,6 +251,7 @@ html.dash {
 
   .bars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 3rem; }
   .bar { border-top: 0; border-left: 2px solid rgb(var(--ink)); padding: 0.25rem 1.75rem 2.5rem 1.5rem; }
+  .bar:last-child { padding-right: 3.25rem; }
   .bar-no { position: static; display: block; margin-bottom: 1.75rem; }
   .bar:last-child::after { inset: 0 0 0 auto; width: 18px; height: auto; background: linear-gradient(to left, rgb(var(--ink)) 0 10px, transparent 10px 15px, rgb(var(--ink)) 15px 18px); }
 }
@@ -241,16 +259,20 @@ html.dash {
 @media (min-width: 1024px) {
   .sleeve-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 2rem; }
   .sleeve-block { grid-area: 1 / 1 / 3 / 13; width: calc(50vw + 54.5cqw); margin-bottom: 11rem; }
-  .sleeve-title { grid-area: 1 / 1 / 2 / 13; padding-top: 3.5rem; font-size: 9.15cqw; }
-  .sleeve-lead { grid-area: 2 / 1 / 3 / 5; padding: 2.75rem 0 0; }
-  .sleeve-photo { grid-area: 2 / 5 / 3 / 10; margin: 2.75rem 0 0; }
+  .sleeve-title { grid-area: 1 / 1 / 2 / 13; padding-top: 2.75rem; font-size: 9.2cqw; }
+  .sleeve-lead { grid-area: 2 / 1 / 3 / 5; max-width: none; padding: 2.25rem 0 0; }
+  .sleeve-photo { grid-area: 2 / 5 / 3 / 10; margin: 2.5rem 0 0; }
   .sleeve-credits { grid-area: 2 / 10 / 3 / 13; align-self: end; }
   .bars { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .bar { padding-bottom: 4rem; }
+  .coda-in { padding-right: 8rem; }
+  .coda-bar { position: relative; padding-bottom: 1.5rem; }
+  .coda::after { content: none; }
+  .coda-bar::after { content: ''; position: absolute; top: 0; bottom: 0; right: 2rem; width: 50px; background: linear-gradient(to left, rgb(var(--ink)) 0 34px, transparent 34px 44px, rgb(var(--ink)) 44px 50px); }
   .duo-room { aspect-ratio: auto; min-height: 100%; }
 }
 @media (min-width: 1180px) {
-  .staff-list { --gap: 26px; grid-template-columns: repeat(var(--per-line), minmax(0, 1fr)); }
+  .staff-list { --gap: 32px; grid-template-columns: repeat(var(--per-line), minmax(0, 1fr)); }
 }
 
 /* Numbers, minutes, prices and times line up. */

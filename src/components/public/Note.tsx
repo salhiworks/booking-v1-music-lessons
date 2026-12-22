@@ -33,7 +33,7 @@ export function HangingNote({ minutes, step, className = '' }: { minutes: number
   const cx = stemmed(shape) ? 13.5 : shape === 'double' ? 23 : 17
   return (
     <svg viewBox="0 -20 64 134" className={className} aria-hidden="true" focusable="false">
-      {stemmed(shape) && <path className="note-ink" d={`M0 ${cy + 2}h2.600V114H0z`} />}
+      {stemmed(shape) && <path className="note-ink" d={`M0 ${cy + 2}h3V114H0z`} />}
       <Head shape={shape} cx={cx} cy={cy} />
       {dotted && <circle className="note-ink" cx={cx + (stemmed(shape) ? 22 : 27)} cy={step % 2 ? cy : cy - 10} r="3.600" />}
     </svg>
@@ -49,7 +49,7 @@ export function MarginNote({ minutes, step, className = '' }: { minutes: number;
   return (
     <svg viewBox="0 0 114 64" className={className} aria-hidden="true" focusable="false">
       <g transform="translate(80 0) rotate(90)">
-        {stemmed(shape) && <path className="note-ink" d={`M28.700 ${cy - 2}h2.600V-34h-2.600z`} />}
+        {stemmed(shape) && <path className="note-ink" d={`M28 ${cy - 2}h3.600V-34h-3.600z`} />}
         <Head shape={shape} cx={cx} cy={cy} />
         {dotted && <circle className="note-ink" cx={cx + (stemmed(shape) ? 23 : 27)} cy={step % 2 ? cy : cy - 10} r="3.600" />}
       </g>

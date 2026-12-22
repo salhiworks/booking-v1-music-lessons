@@ -25,7 +25,7 @@ export function BeforeYouCome() {
     <section id="before" aria-labelledby="before-title" className="scroll-mt-[72px] bg-band">
       <div className="wrap">
         <div className="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-12">
-          <div className="pt-16 md:col-span-6 md:pt-20 lg:pt-28">
+          <div className="pt-2 md:col-span-6 md:pt-20 lg:pt-28">
             <h2 id="before-title" className="title">
               Your first lesson
             </h2>

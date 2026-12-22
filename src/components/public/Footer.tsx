@@ -3,6 +3,7 @@ import { useBusinessIdentity } from '@/hooks/useBusiness'
 import { useWeek } from '@/hooks/useWeek'
 import { mapsHref, telHref } from '@/lib/links'
 import { SITE } from '@/config'
+import { Address } from './Address'
 
 /** The back of the sleeve: the name large on salmon, the practical details below, and a final barline. */
 export function Footer() {
@@ -10,14 +11,14 @@ export function Footer() {
   const { name, phone, email, address } = useBusinessIdentity()
   return (
     <footer className="coda">
-      <div className="wrap relative pb-8 pt-16 lg:pt-24">
+      <div className="wrap coda-bar pt-16 lg:pb-6 lg:pt-24">
         <div className="coda-in">
           <p className="coda-name">{name || SITE.fallbackName}</p>
-          <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-8 text-[17px] sm:grid-cols-2 lg:mt-20 lg:grid-cols-3">
+          <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-8 text-[17px] sm:grid-cols-2 lg:mt-20 lg:grid-cols-[1fr_1fr_1.25fr]">
             {address && (
               <div>
-                <a href={mapsHref(address)} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] max-w-[26ch] items-start break-words underline-offset-4 hover:underline">
-                  {address}
+                <a href={mapsHref(address)} target="_blank" rel="noreferrer" className="inline-block min-h-[44px] break-words underline-offset-4 hover:underline">
+                  <Address value={address} />
                   <span className="sr-only"> (opens Google Maps in a new tab)</span>
                 </a>
               </div>

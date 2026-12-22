@@ -121,7 +121,13 @@ values. Add both environment variables in your hosting settings and redeploy.
 All photos are used under the [Unsplash License](https://unsplash.com/license) (free for commercial
 use). Thank you to the photographers:
 
-%README_photos%
+- Hero and social share image: [Tadas Mikuckis](https://unsplash.com/photos/hbnH0ILjUZE)
+- Your first lesson, left: [Tim Cooper](https://unsplash.com/photos/0RUG8KJy0pw)
+- Your first lesson, right: [Paola Nunes](https://unsplash.com/photos/a-close-up-of-a-person-playing-a-guitar-XtH-Cyu4ix8)
+- Hours and location: [Miah Dailey](https://unsplash.com/photos/84Vx1BVpNKQ)
+
+The files are ordinary color photos. The website prints them in petrol and salmon by itself (the `.duo`
+styles in `src/index.css`), so a square photo of your own will match without any editing.
 
 People in the photos, if any, are not staff or students of any business using this template.
 Replace the photos with your own whenever you can.

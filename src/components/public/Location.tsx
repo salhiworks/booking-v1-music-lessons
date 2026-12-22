@@ -3,6 +3,8 @@ import { useWeek } from '@/hooks/useWeek'
 import { mapsHref, telHref } from '@/lib/links'
 import { formatDateKey } from '@/lib/time'
 import { images } from '@/data/images'
+import { Address } from './Address'
+import { BrandMark } from './BrandMark'
 import { Duotone } from './Duotone'
 
 /** Hours, closures and contact details, printed as a small folded concert program. All of it comes from the dashboard. */
@@ -37,7 +39,7 @@ export function Location() {
                         <th scope="row">
                           <span>
                             {d.name}
-                            {d.isToday && <span className="sr-only"> (today)</span>}
+                            {d.isToday && ', today'}
                           </span>
                         </th>
                         <td className="tnum">
@@ -63,33 +65,30 @@ export function Location() {
               )}
             </div>
             <div className="program-page">
-              <h3 className="program-title">Where</h3>
+              <h3 className="program-title">Location</h3>
               {!loading && (
-                <div className="mt-6 flex flex-1 flex-col items-center gap-6 text-center">
+                <div className="mt-6 flex flex-1 flex-col items-center text-center">
                   {address && (
-                    <div>
-                      <p className="max-w-[24ch] break-words text-[20px] leading-[1.4]">{address}</p>
+                    <>
+                      <p className="max-w-full break-words text-[19px] leading-[1.45]">
+                        <Address value={address} />
+                      </p>
                       <a href={mapsHref(address)} target="_blank" rel="noreferrer" className="link mt-1 inline-flex min-h-[44px] items-center">
                         Get directions<span className="sr-only"> (opens Google Maps in a new tab)</span>
                       </a>
-                    </div>
+                    </>
                   )}
-                  <ul className="mt-auto">
-                    {phone && (
-                      <li>
-                        <a href={telHref(phone)} className="tnum inline-flex min-h-[44px] items-center text-[18px] font-semibold underline-offset-4 hover:underline" aria-label={`Call ${phone}`}>
-                          {phone}
-                        </a>
-                      </li>
-                    )}
-                    {email && (
-                      <li>
-                        <a href={`mailto:${email}`} className="inline-flex min-h-[44px] items-center break-all text-[17px] underline-offset-4 hover:underline">
-                          {email}
-                        </a>
-                      </li>
-                    )}
-                  </ul>
+                  {phone && (
+                    <a href={telHref(phone)} className="tnum mt-5 inline-flex min-h-[44px] items-center text-[19px] underline-offset-4 hover:underline" aria-label={`Call ${phone}`}>
+                      {phone}
+                    </a>
+                  )}
+                  {email && (
+                    <a href={`mailto:${email}`} className="inline-flex min-h-[44px] items-center break-all text-[17px] underline-offset-4 hover:underline">
+                      {email}
+                    </a>
+                  )}
+                  <BrandMark className="mt-auto hidden h-10 w-10 sm:block" />
                 </div>
               )}
             </div>

@@ -43,7 +43,7 @@ export function Hero() {
               >
                 Book a lesson
               </a>
-              <a href="#services" className="link inline-flex min-h-[44px] items-center text-[17px]">
+              <a href="#services" className="link hidden min-h-[44px] items-center text-[17px] sm:inline-flex">
                 Lessons and prices
               </a>
             </div>

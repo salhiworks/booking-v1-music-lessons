@@ -29,13 +29,13 @@ export function Services() {
 
   return (
     <section id="services" aria-labelledby="services-title" className="scroll-mt-[72px] overflow-x-clip">
-      <div className="wrap pb-20 pt-20 md:pt-28 lg:pb-28 lg:pt-32">
+      <div className="wrap pb-20 pt-20 md:pb-16 md:pt-28 lg:pb-20 lg:pt-32">
         <div className="flex flex-col gap-x-12 gap-y-5 lg:flex-row lg:items-end lg:justify-between">
           <h2 id="services-title" className="title">
             Lessons and prices
           </h2>
           {lengths.length > 0 && (
-            <div className="lg:pb-1.5">
+            <div className="lg:shrink-0 lg:pb-1.5">
               <p className="text-[17px] text-ink">The longer the note, the longer the lesson.</p>
               <ul className="mt-1 flex flex-wrap gap-x-6 gap-y-1" aria-hidden="true">
                 {lengths.map((m) => (
@@ -50,7 +50,7 @@ export function Services() {
         </div>
 
         {setup === 'loading' ? (
-          <div className="staff-list mt-10 md:mt-12" style={perLine(6)} aria-busy="true">
+          <div className="staff-list mt-10 md:mt-14" style={perLine(6)} aria-busy="true">
             <span className="sr-only" role="status">
               Loading the lessons…
             </span>
@@ -74,7 +74,7 @@ export function Services() {
             )}
           </div>
         ) : (
-          <ul className="staff-list mt-10 md:mt-12" style={perLine(services.length)}>
+          <ul className="staff-list mt-10 md:mt-14" style={perLine(services.length)}>
             {services.map((s, i) => {
               const step = TUNE[i % TUNE.length]
               const start = i === 0 && services.length > 1 && /\btrial\b/i.test(s.name)
