@@ -6,7 +6,7 @@ const BARS = [
   { title: 'Say hello', body: 'Talk about the music you like and what made you want to play or sing.' },
   { title: 'Try it out', body: 'Try the instrument for the first time, or play something you already know.' },
   { title: 'Learn one small thing', body: 'A chord, a rhythm or a few notes, then play it together.' },
-  { title: 'Take it home', body: 'Agree what to practice before next time. A little, often, is plenty.' },
+  { title: 'Take it home', body: 'Agree on what to practice before next time. A little, often, is plenty.' },
 ]
 
 const NOTES = [
